@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tasks</title>
+</head>
+<body>
+    <h2>Task List</h2>
+    <a href="{% url 'task_create' %}">Create Task</a>
+    <ul>
+        {% for t in tasks %}
+        <li>
+            <a href="{% url 'task_detail' t.pk %}">{{ t.title }}</a>
+            <a href="{% url 'task_update' t.pk %}">Edit</a>
+            <a href="{% url 'task_delete' t.pk %}">Delete</a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
